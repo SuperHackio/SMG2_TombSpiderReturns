@@ -13,7 +13,7 @@ namespace NrvTombSpiderStateSwoon {
     FULL_NERVE(TombSpiderStateSwoonNrvEnd, TombSpiderStateSwoon, End);
 }  // namespace NrvTombSpiderStateSwoon
 
-TombSpiderStateSwoon::TombSpiderStateSwoon(TombSpider* pParent) : ActorStateBase< TombSpider >("State[気絶]"), mParent(pParent){
+TombSpiderStateSwoon::TombSpiderStateSwoon(TombSpider* pParent) : ActorStateBase< TombSpider >("State[気絶]", pParent){
 }
 
 void TombSpiderStateSwoon::init() {
@@ -28,17 +28,17 @@ void TombSpiderStateSwoon::appear() {
 
 void TombSpiderStateSwoon::exeStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mParent, "SwoonStart");
+        MR::startAction(mHost, "SwoonStart");
     }
 
-    if (MR::isActionEnd(mParent)) {
+    if (MR::isActionEnd(mHost)) {
         setNerve(&NrvTombSpiderStateSwoon::TombSpiderStateSwoonNrvLoop::sInstance);
     }
 }
 
 void TombSpiderStateSwoon::exeLoop() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mParent, "Swoon");
+        MR::startAction(mHost, "Swoon");
     }
 
     if (MR::isGreaterStep(this, sLoopStep)) {
@@ -48,10 +48,10 @@ void TombSpiderStateSwoon::exeLoop() {
 
 void TombSpiderStateSwoon::exeEnd() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mParent, "SwoonEnd");
+        MR::startAction(mHost, "SwoonEnd");
     }
 
-    if (MR::isBckStopped(mParent)) {
+    if (MR::isBckStopped(mHost)) {
         kill();
     }
 }

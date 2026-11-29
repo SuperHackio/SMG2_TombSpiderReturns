@@ -39,14 +39,14 @@ TombSpiderAction2nd::TombSpiderAction2nd(TombSpider* pParent) : TombSpiderAction
 
 void TombSpiderAction2nd::init() {
     initNerve(&NrvTombSpiderAction2nd::TombSpiderAction2ndNrvWait::sInstance, 16);
-    MR::initActorState(this, new TombSpiderStateSwoon(mParent), &NrvTombSpiderAction2nd::TombSpiderAction2ndNrvSwoon::sInstance, "Swoon");
+    MR::initActorState(this, new TombSpiderStateSwoon(mHost), &NrvTombSpiderAction2nd::TombSpiderAction2ndNrvSwoon::sInstance, "Swoon");
     TombSpiderActionBase::init();
 }
 
 void TombSpiderAction2nd::appear() {
     TombSpiderActionBase::appear();
-    TombSpiderFunction::validateMainPartsSensor(mParent);
-    TombSpiderFunction::validateGlandSensor(mParent);
+    TombSpiderFunction::validateMainPartsSensor(mHost);
+    TombSpiderFunction::validateGlandSensor(mHost);
 }
 
 void TombSpiderAction2nd::attackSensor(HitSensor* pSender, HitSensor* pReceiver) {
@@ -79,13 +79,13 @@ bool TombSpiderAction2nd::receiveOtherMsg(u32 msg, HitSensor* pSender, HitSensor
             return true;
         }
 
-        if (TombSpiderFunction::tryDamageGland(mParent, pSender, pReceiver)) {
+        if (TombSpiderFunction::tryDamageGland(mHost, pSender, pReceiver)) {
             setNerve(&NrvTombSpiderAction2nd::TombSpiderAction2ndNrvDamageGland::sInstance);
             return true;
         }
 
         if (isNerve(&NrvTombSpiderAction2nd::TombSpiderAction2ndNrvChanceWait::sInstance) &&
-            TombSpiderFunction::tryDamageVitalSpot(mParent, pSender, pReceiver)) {
+            TombSpiderFunction::tryDamageVitalSpot(mHost, pSender, pReceiver)) {
             startChanceDamage();
             if (mEnergy <= 0) {
                 setNerve(&NrvTombSpiderAction2nd::TombSpiderAction2ndNrvChanceDamageLast::sInstance);

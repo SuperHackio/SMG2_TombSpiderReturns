@@ -30,7 +30,6 @@ public:
     bool updateChanceEndNoDemo();
     bool updateChanceEndDemo();
 
-    /* 0x10 */ TombSpider* mParent;
     /* 0x14 */ f32 mRotateAccel;
     /* 0x18 */ f32 mRotateSpeed;
     /* 0x1C */ s32 mHitStep;

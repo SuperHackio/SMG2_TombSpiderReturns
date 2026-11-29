@@ -52,7 +52,7 @@ bool TombSpiderActionCocoon::receiveOtherMsg(u32 msg, HitSensor* pSender, HitSen
             }
         } else {
             MR::shakeCameraNormal();
-            MR::startSound(TombSpiderFunction::getCocoon(mParent), "SE_OJ_TSPIDER_COCOON_BOUND", -1, -1);
+            MR::startSound(TombSpiderFunction::getCocoon(mHost), "SE_OJ_TSPIDER_COCOON_BOUND", -1, -1);
             return true;
         }
     }
@@ -72,14 +72,14 @@ bool TombSpiderActionCocoon::receiveOtherMsg(u32 msg, HitSensor* pSender, HitSen
 
 void TombSpiderActionCocoon::exeWait() {
     if (MR::isFirstStep(this)) {
-        mParent->getSensor("cocoon")->validate();
-        MR::startBck(TombSpiderFunction::getCocoon(mParent), "Wait", nullptr);
+        mHost->getSensor("cocoon")->validate();
+        MR::startBck(TombSpiderFunction::getCocoon(mHost), "Wait", nullptr);
     }
 }
 
 void TombSpiderActionCocoon::exeBreak() {
     if (MR::isFirstStep(this)) {
-        MR::startSound(TombSpiderFunction::getCocoon(mParent), "SE_OJ_TSPIDER_COCOON_BREAK", -1, -1);
+        MR::startSound(TombSpiderFunction::getCocoon(mHost), "SE_OJ_TSPIDER_COCOON_BREAK", -1, -1);
     }
 
     if (MR::isStep(this, sBreakStep)) {
